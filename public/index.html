@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuardianFlow | AI-Powered Crisis Management</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC3ioHETFmu1Ij5if2YjvOW1_oqUW8M3ig"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-animated">
+    <canvas class="neural-bg" id="neuralCanvas"></canvas>
+
+    <div class="flex h-screen">
+        <aside class="w-72 glass border-r border-blue-500/20 flex flex-col relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute inset-0 bg-gradient-to-b from-blue-500 to-purple-600 animate-pulse"></div>
+            </div>
+            
+            <div class="relative z-10">
+                <div class="p-6 border-b border-blue-500/20">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center glow-blue">
+                            <i class="fas fa-brain text-2xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-black orbitron bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                                GUARDIAN
+                            </h1>
+                            <p class="text-xs text-blue-300">AI Crisis Command</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 m-4 glass rounded-xl border border-green-500/30 glow-green">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold text-green-400 orbitron">AI ENGINE</span>
+                        <div class="flex items-center gap-2">
+                            <div class="status-online"></div>
+                            <span class="text-xs text-green-400">ACTIVE</span>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-gray-400">Model</span>
+                            <span class="text-blue-400 font-mono">GPT-4o</span>
+                        </div>
+                        <div class="flex justify-between text-xs">
+                            <span class="text-gray-400">Latency</span>
+                            <span id="ai-latency" class="text-green-400 font-mono">--ms</span>
+                        </div>
+                        <div class="flex justify-between text-xs">
+                            <span class="text-gray-400">Accuracy</span>
+                            <span class="text-purple-400 font-mono">98.7%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="p-4 space-y-2">
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-blue-500/20 to-purple-500/20 border border-blue-500/30 glow-blue transition-all hover:scale-105">
+                        <i class="fas fa-chart-line w-5"></i>
+                        <span class="font-semibold">Command Center</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl glass transition-all hover:bg-white/10">
+                        <i class="fas fa-satellite w-5"></i>
+                        <span>Live Intelligence</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl glass transition-all hover:bg-white/10">
+                        <i class="fas fa-robot w-5"></i>
+                        <span>AI Analytics</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl glass transition-all hover:bg-white/10">
+                        <i class="fas fa-shield-alt w-5"></i>
+                        <span>Threat Matrix</span>
+                    </a>
+                </nav>
+
+                <div class="p-4 mt-auto">
+                    <h3 class="text-xs font-bold text-gray-400 uppercase mb-3 orbitron">Event Simulator</h3>
+                    <div class="space-y-2">
+                        <button onclick="simulateEvent('critical', this)" class="btn-futuristic w-full px-4 py-3 rounded-xl bg-gradient-to-r from-red-600 to-red-700 font-bold text-sm flex items-center justify-center gap-2 glow-red hover:scale-105 transition-all">
+                            <i class="fas fa-bolt"></i>
+                            <span>CRITICAL ALERT</span>
+                        </button>
+                        <button onclick="simulateEvent('warning', this)" class="btn-futuristic w-full px-4 py-3 rounded-xl bg-gradient-to-r from-yellow-600 to-orange-600 font-bold text-sm flex items-center justify-center gap-2 hover:scale-105 transition-all">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>WARNING</span>
+                        </button>
+                        <button onclick="simulateEvent('noise', this)" class="btn-futuristic w-full px-4 py-3 rounded-xl glass font-bold text-sm flex items-center justify-center gap-2 hover:scale-105 transition-all">
+                            <i class="fas fa-cloud-rain"></i>
+                            <span>MINOR EVENT</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 overflow-y-auto">
+            <header class="glass border-b border-blue-500/20 p-6 sticky top-0 z-20 backdrop-blur-xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-3xl font-black orbitron bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                            NEURAL COMMAND CENTER
+                        </h2>
+                        <p class="text-sm text-gray-400 mt-1">
+                            <i class="fas fa-map-marker-alt text-blue-400"></i>
+                            Bengaluru HQ • Live Monitoring • 
+                            <span class="text-green-400 font-semibold">All Systems Nominal</span>
+                        </p>
+                    </div>
+                    
+                    <div class="w-96">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-gray-400 orbitron">COGNITIVE LOAD</span>
+                            <span id="budget-text" class="text-xl font-bold orbitron text-green-400">100%</span>
+                        </div>
+                        <div class="h-3 glass rounded-full overflow-hidden relative">
+                            <div id="attention-bar" class="h-full bg-gradient-to-r from-green-400 via-blue-500 to-purple-600 transition-all duration-500 relative">
+                                <div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-gray-500 mt-1 text-right">Auto-recovery: +5% / 10s</p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="p-6 space-y-6">
+                <div class="grid grid-cols-4 gap-4">
+                    <div class="glass rounded-2xl p-6 holographic scanline hover:scale-105 transition-all cursor-pointer">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-red-500 to-pink-600 flex items-center justify-center glow-red">
+                                <i class="fas fa-exclamation-circle text-2xl"></i>
+                            </div>
+                            <div class="text-right">
+                                <div id="active-alerts-count" class="text-4xl font-black orbitron">0</div>
+                                <div class="text-xs text-gray-400 mt-1">Active Threats</div>
+                            </div>
+                        </div>
+                        <div class="data-bar w-full"></div>
+                    </div>
+
+                    <div class="glass rounded-2xl p-6 holographic hover:scale-105 transition-all cursor-pointer">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center glow-blue">
+                                <i class="fas fa-filter text-2xl"></i>
+                            </div>
+                            <div class="text-right">
+                                <div id="suppressed-count" class="text-4xl font-black orbitron">0</div>
+                                <div class="text-xs text-gray-400 mt-1">AI Filtered</div>
+                            </div>
+                        </div>
+                        <div class="data-bar w-full"></div>
+                    </div>
+
+                    <div class="glass rounded-2xl p-6 holographic hover:scale-105 transition-all cursor-pointer">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center glow-blue">
+                                <i class="fas fa-brain text-2xl"></i>
+                            </div>
+                            <div class="text-right">
+                                <div id="ai-response-time" class="text-4xl font-black orbitron">--</div>
+                                <div class="text-xs text-gray-400 mt-1">Response Time</div>
+                            </div>
+                        </div>
+                        <div class="data-bar w-full"></div>
+                    </div>
+
+                    <div class="glass rounded-2xl p-6 holographic hover:scale-105 transition-all cursor-pointer">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center glow-green">
+                                <i class="fas fa-users text-2xl"></i>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-4xl font-black orbitron">12.4K</div>
+                                <div class="text-xs text-gray-400 mt-1">Protected</div>
+                            </div>
+                        </div>
+                        <div class="data-bar w-full"></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-6">
+                    <div class="col-span-8 space-y-6">
+                        <div class="glass rounded-2xl p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-xl font-bold orbitron flex items-center gap-3">
+                                    <i class="fas fa-globe-americas text-blue-400"></i>
+                                    THREAT TOPOLOGY
+                                </h3>
+                                <span class="text-xs glass px-3 py-1 rounded-full">
+                                    <i class="fas fa-satellite text-green-400"></i>
+                                    Live Satellite Feed
+                                </span>
+                            </div>
+                            <div id="map" class="w-full h-96"></div>
+                        </div>
+
+                        <div class="glass rounded-2xl p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-xl font-bold orbitron flex items-center gap-3">
+                                    <i class="fas fa-rss text-red-400"></i>
+                                    LIVE THREAT FEED
+                                </h3>
+                                <span class="text-xs text-blue-400">Real-time • Firebase Sync</span>
+                            </div>
+                            <div id="alert-feed" class="space-y-3 max-h-96 overflow-y-auto pr-2">
+                                <div class="text-center py-16 text-gray-500">
+                                    <i class="fas fa-satellite-dish text-5xl mb-4 opacity-30 pulse-slow"></i>
+                                    <p class="text-sm">Monitoring all channels...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-span-4 space-y-6">
+                        <div class="glass rounded-2xl p-6 font-mono text-xs h-96 overflow-y-auto scanline">
+                            <h3 class="font-bold text-green-400 mb-4 orbitron text-sm flex items-center gap-2">
+                                <i class="fas fa-terminal"></i>
+                                NEURAL LOG
+                            </h3>
+                            <ul id="system-log" class="space-y-2 text-green-400/80">
+                                <li><span class="text-blue-400">[INIT]</span> Neural network loaded</li>
+                                <li><span class="text-blue-400">[INIT]</span> Firebase connected</li>
+                                <li><span class="text-purple-400">[AI]</span> Model 'fatigue_v2' ready</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass rounded-2xl p-6">
+                            <h3 class="font-bold mb-4 orbitron text-sm flex items-center gap-2">
+                                <i class="fas fa-mobile-alt text-blue-400"></i>
+                                USER DEVICE
+                            </h3>
+                            <div class="bg-gray-900 border-4 border-gray-700 rounded-3xl p-4 h-80 relative shadow-2xl">
+                                <div class="w-24 h-6 bg-gray-800 rounded-full mx-auto mb-4"></div>
+                                <div id="phone-screen" class="h-full overflow-y-auto space-y-2 scrollbar-thin"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
